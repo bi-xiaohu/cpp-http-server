@@ -1,0 +1,103 @@
+#pragma once
+
+#include <memory>
+#include <string>
+#include <cstring>
+
+namespace httpserver {
+namespace core {
+
+class Buffer {
+public:
+    explicit Buffer(size_t capacity = 4096);
+    ~Buffer() = default;
+    
+    void append(const char* data, size_t len);
+    void append(const std::string& str);
+    
+    const char* data() const { return buffer_.get(); }
+    size_t size() const { return size_; }
+    size_t capacity() const { return capacity_; }
+    
+    void consume(size_t n);
+    void clear();
+    void reserve(size_t new_capacity);
+    
+    Buffer(const Buffer&) = delete;
+    Buffer& operator=(const Buffer&) = delete;
+    
+    Buffer(Buffer&& other) noexcept;
+    Buffer& operator=(Buffer&& other) noexcept;
+    
+private:
+    std::unique_ptr<char[]> buffer_;
+    size_t size_;
+    size_t capacity_;
+};
+
+template<typename T, typename E = std::string>
+class Result {
+public:
+    static Result ok(T value) {
+        Result r;
+        r.ok_ = true;
+        r.value_ = std::move(value);
+        return r;
+    }
+    
+    static Result err(E error) {
+        Result r;
+        r.ok_ = false;
+        r.error_ = std::move(error);
+        return r;
+    }
+    
+    bool is_ok() const { return ok_; }
+    bool is_err() const { return !ok_; }
+    
+    T& value() { return value_; }
+    const T& value() const { return value_; }
+    
+    const E& error() const { return error_; }
+    
+    explicit operator bool() const { return is_ok(); }
+    
+private:
+    Result() = default;
+    bool ok_;
+    T value_;
+    E error_;
+};
+
+template<typename E>
+class Result<void, E> {
+public:
+    static Result ok() {
+        Result r;
+        r.ok_ = true;
+        return r;
+    }
+    
+    static Result err(E error) {
+        Result r;
+        r.ok_ = false;
+        r.error_ = std::move(error);
+        return r;
+    }
+    
+    bool is_ok() const { return ok_; }
+    bool is_err() const { return !ok_; }
+    const E& error() const { return error_; }
+    explicit operator bool() const { return is_ok(); }
+    
+private:
+    Result() = default;
+    bool ok_;
+    E error_;
+};
+
+std::string trim(const std::string& str);
+std::string to_lower(const std::string& str);
+
+} // namespace core
+} // namespace httpserver
