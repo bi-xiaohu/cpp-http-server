@@ -1,13 +1,19 @@
-#pragma once
+// http.cppm - HTTP协议模块接口
+// 提供HTTP请求/响应和解析
 
-#include <string>
-#include <unordered_map>
-#include <optional>
-#include "core.hpp"
-#include "net.hpp"
+export module httpserver.http;
 
-namespace httpserver {
-namespace http {
+import httpserver.core;
+import httpserver.net;
+import <string>;
+import <unordered_map>;
+import <optional>;
+
+export namespace httpserver::http {
+
+// ============================================================================
+// HttpMethod - HTTP方法枚举
+// ============================================================================
 
 enum class HttpMethod {
     GET, POST, PUT, DELETE,
@@ -17,10 +23,15 @@ enum class HttpMethod {
 std::string to_string(HttpMethod method);
 std::optional<HttpMethod> from_string(const std::string& str);
 
+// ============================================================================
+// HttpRequest - HTTP请求
+// ============================================================================
+
 class HttpRequest {
 public:
     HttpRequest() = default;
     
+    // Getters
     HttpMethod method() const { return method_; }
     const std::string& path() const { return path_; }
     const std::string& query() const { return query_; }
@@ -31,9 +42,11 @@ public:
     
     const std::string& body() const { return body_; }
     
+    // 查询参数和路径参数
     std::optional<std::string> query_param(const std::string& key) const;
     std::optional<std::string> path_param(const std::string& key) const;
     
+    // Setters（供解析器和路由器使用）
     void set_method(HttpMethod method) { method_ = method; }
     void set_path(const std::string& path) { path_ = path; }
     void set_query(const std::string& query) { query_ = query; }
@@ -54,19 +67,26 @@ private:
     std::string body_;
 };
 
+// ============================================================================
+// HttpResponse - HTTP响应构建器
+// ============================================================================
+
 class HttpResponse {
 public:
     HttpResponse() : status_code_(200) {}
     
+    // 链式调用API
     HttpResponse& status(int code);
     HttpResponse& header(const std::string& name, const std::string& value);
     HttpResponse& body(std::string content);
     HttpResponse& json(const std::string& json_str);
     HttpResponse& html(const std::string& html);
     
+    // Getters
     int status_code() const { return status_code_; }
     const std::string& body_content() const { return body_; }
     
+    // 序列化为HTTP响应字符串
     std::string to_string() const;
     
 private:
@@ -76,6 +96,10 @@ private:
     
     static const char* status_message(int code);
 };
+
+// ============================================================================
+// HttpParser - HTTP请求解析器
+// ============================================================================
 
 class HttpParser {
 public:
@@ -87,5 +111,4 @@ private:
     static core::Result<void> parse_body(net::TcpConnection& conn, HttpRequest& req);
 };
 
-} // namespace http
-} // namespace httpserver
+} // namespace httpserver::http

@@ -1,11 +1,17 @@
-#pragma once
+// core.cppm - Core模块接口
+// 提供基础类型和工具函数
 
-#include <memory>
-#include <string>
-#include <cstring>
+export module httpserver.core;
 
-namespace httpserver {
-namespace core {
+import <memory>;
+import <string>;
+import <cstring>;
+
+export namespace httpserver::core {
+
+// ============================================================================
+// Buffer - 可移动的动态缓冲区
+// ============================================================================
 
 class Buffer {
 public:
@@ -23,9 +29,9 @@ public:
     void clear();
     void reserve(size_t new_capacity);
     
+    // 不可拷贝，可移动
     Buffer(const Buffer&) = delete;
     Buffer& operator=(const Buffer&) = delete;
-    
     Buffer(Buffer&& other) noexcept;
     Buffer& operator=(Buffer&& other) noexcept;
     
@@ -34,6 +40,10 @@ private:
     size_t size_;
     size_t capacity_;
 };
+
+// ============================================================================
+// Result<T> - 类似std::expected的错误处理类型
+// ============================================================================
 
 template<typename T, typename E = std::string>
 class Result {
@@ -69,6 +79,7 @@ private:
     E error_;
 };
 
+// Result<void> 特化
 template<typename E>
 class Result<void, E> {
 public:
@@ -96,8 +107,11 @@ private:
     E error_;
 };
 
+// ============================================================================
+// 字符串工具函数
+// ============================================================================
+
 std::string trim(const std::string& str);
 std::string to_lower(const std::string& str);
 
-} // namespace core
-} // namespace httpserver
+} // namespace httpserver::core

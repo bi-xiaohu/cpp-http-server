@@ -1,18 +1,19 @@
 # Modern C++ HTTP Server Framework
 
-一个现代C++实现的轻量级HTTP服务器框架，旨在学习和实践C++20特性与网络编程。
+一个使用**C++20 Modules**实现的现代HTTP服务器框架，旨在学习和实践C++20最新特性与网络编程。
 
 ## ✨ 特性
 
-- 🚀 **C++20标准**：使用concepts、ranges、协程等现代特性
+- 🚀 **C++20 Modules**：使用模块系统组织代码，更快编译速度
 - 🔒 **RAII资源管理**：自动管理资源生命周期，异常安全
-- 🧵 **并发支持**：基于线程池的请求处理，预留协程接口
+- 🧵 **并发支持**：基于线程池的请求处理
 - 🔌 **灵活的中间件系统**：责任链模式，可自定义请求处理流程
 - 🛣️ **直观的路由API**：支持路径参数和查询参数
 - 🔧 **跨平台**：支持Windows和Linux
 
 ## 📚 文档
 
+- **[C++20 Modules指南](doc/modules_guide.md)** - Module系统使用说明 ⭐
 - [架构设计](doc/architecture.md) - 系统整体架构和设计原则
 - [模块设计](doc/modules.md) - 各模块详细设计和API
 - [背景知识](doc/background.md) - C++20特性和网络编程基础
@@ -22,12 +23,18 @@
 
 ### 环境要求
 
-- C++20兼容的编译器（GCC 10+, Clang 10+, MSVC 2019+）
-- CMake 3.15+
+- **C++20兼容的编译器**：
+  - GCC 11+ (推荐 13+)
+  - Clang 16+ (推荐 17+)
+  - MSVC 2022+
+- **CMake 3.28+** （必需，用于modules支持）
 
 ### 构建项目
 
 ```bash
+# 检查CMake版本
+cmake --version  # 必须 >= 3.28
+
 # 创建构建目录
 mkdir build && cd build
 
@@ -43,7 +50,25 @@ cmake --build .
 
 ## 📖 实现路径
 
-本项目采用**模块化渐进式实现**，代码由开发者自主完成。
+本项目采用**C++20 Modules模块化设计**，代码由开发者自主完成。
+
+### 模块结构
+
+```
+modules/              # 模块接口 (.cppm)
+├── core.cppm        # export module httpserver.core
+├── net.cppm         # export module httpserver.net
+├── http.cppm        # export module httpserver.http
+├── router.cppm      # export module httpserver.router
+├── middleware.cppm
+└── server.cppm
+
+src/                  # 模块实现 (.cpp)
+├── core/            # Buffer, Result实现
+├── net/             # Socket, TcpConnection实现
+├── http/            # 请求解析, 响应构建
+└── ...
+```
 
 ### 推荐实现顺序
 
@@ -51,12 +76,35 @@ cmake --build .
 
 详细实现计划和建议见 [implementation_plan.md](doc/implementation_plan.md)
 
+### 使用示例
+
+```cpp
+// main.cpp
+import httpserver.server;  // 导入服务器模块
+
+int main() {
+    using namespace httpserver;
+    
+    server::HttpServer server(8080);
+    
+    // 添加路由
+    server.get("/", [](const auto& req) {
+        return http::HttpResponse()
+            .status(200)
+            .body("Hello, C++20 Modules!");
+    });
+    
+    server.run();
+}
+```
+
 ## 🎯 C++20 特性应用
 
+- **Modules**: 模块系统组织代码，替代头文件
 - **Concepts**: 类型约束（如 `Callable`, `Movable`）
 - **Ranges**: HTTP header处理、路由匹配
 - **Coroutines**: 异步IO（扩展阶段）
-- **std::format**: 日志和HTTP响应格式化
+- **std::format**: 日志和HTTP响应格式化（如编译器支持）
 - **std::span**: 零拷贝buffer视图
 - **三路比较**: 简化比较操作符
 
@@ -69,14 +117,14 @@ cmake --build .
 
 ## 📝 项目状态
 
-**当前阶段**：接口设计完成，等待模块实现
+**当前阶段**：Module接口定义完成，等待实现
 
+- ✅ C++20 Modules接口（6个模块）
 - ✅ 项目结构和文档
-- ✅ 头文件接口定义
-- ✅ CMake构建配置
+- ✅ CMake构建配置（支持modules）
 - ⏳ 模块实现（待开发）
 
-详见 [实现计划](doc/implementation_plan.md)
+详见 [实现计划](doc/implementation_plan.md) 和 [Modules指南](doc/modules_guide.md)
 
 ## 🤝 贡献
 
@@ -88,10 +136,10 @@ MIT License
 
 ## 📚 参考资源
 
-- [cppreference.com](https://en.cppreference.com/) - C++标准库参考
+- [C++20 Modules - cppreference](https://en.cppreference.com/w/cpp/language/modules)
 - [C++20 Features](https://en.cppreference.com/w/cpp/20) - C++20新特性
 - [RFC 7230](https://tools.ietf.org/html/rfc7230) - HTTP/1.1规范
-- [Effective Modern C++](https://www.oreilly.com/library/view/effective-modern-c/9781491908419/) - Scott Meyers
+- [CMake C++20 Modules](https://www.kitware.com/import-cmake-c20-modules/) - CMake模块支持
 
 ---
 
