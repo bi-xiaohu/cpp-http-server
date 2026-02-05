@@ -4,7 +4,7 @@
 
 ---
 
-## 📋 实现顺序
+## 实现顺序
 
 严格按照**自底向上**的依赖顺序实现：
 
@@ -26,7 +26,7 @@
 
 ## 模块一：Core (`src/core/`)
 
-### 实现优先级：⭐⭐⭐ 高
+### 实现优先级：高
 
 ### 文件结构
 ```
@@ -82,7 +82,7 @@ std::string to_lower(const std::string& str) {
 
 ## 模块二：Network (`src/net/`)
 
-### 实现优先级：⭐⭐⭐ 高
+### 实现优先级：高
 
 ### 文件结构
 ```
@@ -204,7 +204,7 @@ ThreadPool::ThreadPool(size_t num_threads) : stop_(false) {
 
 ## 模块三：HTTP (`src/http/`)
 
-### 实现优先级：⭐⭐⭐ 高
+### 实现优先级：高
 
 ### 文件结构
 ```
@@ -331,7 +331,7 @@ std::string line = std::format("HTTP/1.1 {} {}\r\n",
 
 ## 模块四：Router (`src/router/`)
 
-### 实现优先级：⭐⭐ 中
+### 实现优先级：中
 
 ### 文件结构
 ```
@@ -390,7 +390,7 @@ Route::extract_params(const std::string& path) const {
 
 ## 模块五：Middleware (`src/middleware/`)
 
-### 实现优先级：⭐⭐ 中
+### 实现优先级：中
 
 ### 文件结构
 ```
@@ -456,7 +456,7 @@ Middleware logger_middleware() {
 
 ## 模块六：Server (`src/server/`)
 
-### 实现优先级：⭐⭐⭐ 高（最后实现）
+### 实现优先级：高（最后实现）
 
 ### 文件结构
 ```

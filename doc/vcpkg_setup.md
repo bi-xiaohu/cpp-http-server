@@ -4,7 +4,7 @@
 - **spdlog**: 高性能日志库
 - **Catch2**: 现代C++测试框架
 
-## 🚀 快速开始
+## 快速开始
 
 ### 1. 安装vcpkg
 
@@ -63,7 +63,7 @@ cmake --build .
 ctest
 ```
 
-## 📦 依赖说明
+## 依赖说明
 
 ### spdlog (日志库)
 
@@ -102,7 +102,7 @@ TEST_CASE("Buffer operations", "[buffer]") {
 }
 ```
 
-## 🔧 vcpkg.json说明
+## vcpkg.json说明
 
 项目根目录的`vcpkg.json`定义了依赖清单：
 
@@ -119,7 +119,7 @@ TEST_CASE("Buffer operations", "[buffer]") {
 
 添加新依赖时，编辑此文件并重新运行`cmake ..`。
 
-## 🎯 针对MinGW64的特殊配置
+## MinGW64配置
 
 ### Triplet配置
 
@@ -148,7 +148,7 @@ cmake .. -DVCPKG_TARGET_TRIPLET=x64-mingw-dynamic
 - 缺点：需要携带DLL
 - Triplet: `x64-mingw-dynamic`
 
-## 🛠️ 常见问题
+## 常见问题
 
 ### Q1: vcpkg安装依赖很慢
 
@@ -198,7 +198,7 @@ g++ --version  # 应该显示 11.0 或更高
 ]
 ```
 
-## 📚 vcpkg常用命令
+## vcpkg常用命令
 
 ```bash
 # 搜索包
@@ -224,14 +224,14 @@ vcpkg remove spdlog
 vcpkg remove --outdated
 ```
 
-## 🔗 参考资源
+## 参考资源
 
 - [vcpkg官方文档](https://vcpkg.io/en/getting-started.html)
 - [spdlog GitHub](https://github.com/gabime/spdlog)
 - [Catch2 文档](https://github.com/catchorg/Catch2)
 - [CMake vcpkg集成](https://learn.microsoft.com/en-us/vcpkg/users/buildsystems/cmake-integration)
 
-## ⚙️ 集成到IDE
+## 集成到IDE
 
 ### Visual Studio Code
 

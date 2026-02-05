@@ -12,17 +12,17 @@
 - **结构化日志**: 集成spdlog高性能日志库
 - **测试驱动**: 使用Catch2测试框架
 
-## 📚 文档
+## 文档
 
-- **[vcpkg包管理配置](doc/vcpkg_setup.md)** - 依赖安装和配置指南 ⭐
-- **[C++20 Modules指南](doc/modules_guide.md)** - Module系统使用说明 ⭐
+- [vcpkg包管理配置](doc/vcpkg_setup.md) - 依赖安装和配置指南
+- [C++20 Modules指南](doc/modules_guide.md) - Module系统使用说明
 - [架构设计](doc/architecture.md) - 系统整体架构和设计原则
 - [模块设计](doc/modules.md) - 各模块详细设计和API
 - [背景知识](doc/background.md) - C++20特性和网络编程基础
 - [实现指南](doc/implementation_guide.md) - 分阶段实现详细指导
 - [实现计划](doc/implementation_plan.md) - 分阶段实现清单
 
-## 🚀 快速开始
+## 快速开始
 
 ### 环境要求
 
@@ -72,7 +72,7 @@ ctest
 cmake .. -DVCPKG_TARGET_TRIPLET=x64-mingw-static
 ```
 
-## 📖 实现路径
+## 实现路径
 
 本项目采用**C++20 Modules模块化设计**，代码由开发者自主完成。
 
@@ -124,7 +124,7 @@ int main() {
 }
 ```
 
-## 🎯 C++20 特性应用
+## C++20特性应用
 
 - **Modules**: 模块系统组织代码，替代头文件
 - **Concepts**: 类型约束（如 `Callable`, `Movable`）
@@ -134,14 +134,14 @@ int main() {
 - **std::span**: 零拷贝buffer视图
 - **三路比较**: 简化比较操作符
 
-## 🎯 设计目标
+## 设计目标
 
 1. **教学性**：代码清晰，注释详细，适合学习
 2. **实用性**：可用于实际项目的轻量级场景
 3. **现代性**：展示C++20最佳实践
 4. **扩展性**：模块化设计，易于添加新功能
 
-## 📝 项目状态
+## 项目状态
 
 **当前阶段**：Module接口定义完成，等待实现
 
@@ -152,15 +152,15 @@ int main() {
 
 详见 [实现计划](doc/implementation_plan.md) 和 [Modules指南](doc/modules_guide.md)
 
-## 🤝 贡献
+## 贡献
 
 欢迎提交Issue和Pull Request！
 
-## 📄 许可证
+## 许可证
 
 MIT License
 
-## 📚 参考资源
+## 参考资源
 
 - [C++20 Modules - cppreference](https://en.cppreference.com/w/cpp/language/modules)
 - [C++20 Features](https://en.cppreference.com/w/cpp/20) - C++20新特性

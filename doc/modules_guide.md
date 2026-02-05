@@ -2,7 +2,7 @@
 
 本项目使用**C++20 Modules**而非传统头文件组织代码。
 
-## 📁 项目结构
+## 项目结构
 
 ```
 modules/              # 模块接口文件（.cppm）
@@ -29,7 +29,7 @@ src/                  # 模块实现文件（.cpp）
 └── ...
 ```
 
-## 🔧 构建要求
+## 构建要求
 
 ### 编译器版本
 - **GCC**: 11+ (推荐13+以获得完整支持)
@@ -39,7 +39,7 @@ src/                  # 模块实现文件（.cpp）
 ### CMake版本
 - **CMake**: 3.28+ (必需，用于C++20 modules支持)
 
-## 📝 Module语法
+## Module语法
 
 ### 模块接口文件（.cppm）
 
@@ -80,7 +80,7 @@ int main() {
 }
 ```
 
-## 🎯 Module依赖关系
+## Module依赖关系
 
 模块必须按依赖顺序编译：
 
@@ -99,7 +99,7 @@ httpserver.server (import 所有模块)
 
 CMakeLists.txt已配置正确的依赖顺序。
 
-## 🚀 构建命令
+## 构建命令
 
 ```bash
 # 1. 确保CMake版本足够
@@ -116,7 +116,7 @@ cmake --build .
 ./bin/simple_server
 ```
 
-## 📖 Module优势
+## Module优势
 
 相比传统头文件：
 
@@ -126,7 +126,7 @@ cmake --build .
 4. **顺序无关**: 不需要手动管理#include顺序
 5. **更好的工具支持**: IDE能更准确地理解代码结构
 
-## ⚠️ 注意事项
+## 注意事项
 
 ### 标准库导入
 
@@ -166,7 +166,7 @@ export module httpserver.net;
 
 本项目统一使用 `.cppm`。
 
-## 🔍 调试模块
+## 调试模块
 
 ### 查看模块依赖
 
@@ -188,7 +188,7 @@ clang++ -std=c++20 -fmodules-ts -c core.cppm -o core.o
 cl /std:c++20 /experimental:module /c core.cppm
 ```
 
-## 📚 参考资源
+## 参考资源
 
 - [C++20 Modules - cppreference](https://en.cppreference.com/w/cpp/language/modules)
 - [CMake C++20 Modules Support](https://www.kitware.com/import-cmake-c20-modules/)
