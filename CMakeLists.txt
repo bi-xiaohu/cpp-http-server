@@ -9,13 +9,29 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPERIMENTAL_CXX_MODULE_CMAKE_API "2182bf5c-ef0d-489a-91da-49dbc3090d2a")
 set(CMAKE_EXPERIMENTAL_CXX_MODULE_DYNDEP 1)
 
+# vcpkg工具链文件（如果存在）
+if(DEFINED ENV{VCPKG_ROOT} AND NOT DEFINED CMAKE_TOOLCHAIN_FILE)
+    set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+        CACHE STRING "Vcpkg toolchain file")
+endif()
+
+# 编译器配置
 if(MSVC)
     add_compile_options(/W4 /utf-8)
-    # MSVC模块支持（使用/interface标志）
     add_compile_options(/experimental:module)
-else()
+elseif(MINGW)
+    # MinGW64特定配置
     add_compile_options(-Wall -Wextra -pedantic)
-    # GCC 11+和Clang 16+支持C++20 modules
+    # MinGW的GCC版本如果支持modules（GCC 11+）
+    if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 11)
+        # GCC modules支持仍在实验阶段
+        # add_compile_options(-fmodules-ts)  # 可选启用
+    endif()
+    # MinGW需要定义宏避免某些Windows API冲突
+    add_definitions(-DWIN32_LEAN_AND_MEAN -D_WIN32_WINNT=0x0601)
+else()
+    # GCC/Clang on Linux/Unix
+    add_compile_options(-Wall -Wextra -pedantic)
     if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
         add_compile_options(-fmodules-ts)
     endif()
@@ -26,9 +42,10 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 
 # Module接口文件（.cppm或.ixx）
-# 按依赖顺序列出：Core → Network → HTTP → Router/Middleware → Server
+# 按依赖顺序列出：Core → Logger → Network → HTTP → Router/Middleware → Server
 set(MODULE_INTERFACES
     modules/core/core.cppm
+    modules/logger/logger.cppm
     modules/net/net.cppm
     modules/http/http.cppm
     modules/router/router.cppm
@@ -48,6 +65,9 @@ foreach(MODULE_FILE ${MODULE_INTERFACES})
 endforeach()
 
 if(EXISTING_MODULES OR IMPL_SOURCES)
+    # 查找依赖包
+    find_package(spdlog CONFIG REQUIRED)
+    
     # 创建静态库
     add_library(httpserver_lib STATIC)
     
@@ -65,9 +85,12 @@ if(EXISTING_MODULES OR IMPL_SOURCES)
         target_sources(httpserver_lib PRIVATE ${IMPL_SOURCES})
     endif()
     
-    # Windows需要链接ws2_32
+    # 链接依赖
+    target_link_libraries(httpserver_lib PUBLIC spdlog::spdlog)
+    
+    # Windows/MinGW需要链接ws2_32
     if(WIN32)
-        target_link_libraries(httpserver_lib ws2_32)
+        target_link_libraries(httpserver_lib PUBLIC ws2_32)
     endif()
     
     # 构建示例程序

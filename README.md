@@ -2,22 +2,25 @@
 
 一个使用**C++20 Modules**实现的现代HTTP服务器框架，旨在学习和实践C++20最新特性与网络编程。
 
-## ✨ 特性
+## 技术特性
 
-- 🚀 **C++20 Modules**：使用模块系统组织代码，更快编译速度
-- 🔒 **RAII资源管理**：自动管理资源生命周期，异常安全
-- 🧵 **并发支持**：基于线程池的请求处理
-- 🔌 **灵活的中间件系统**：责任链模式，可自定义请求处理流程
-- 🛣️ **直观的路由API**：支持路径参数和查询参数
-- 🔧 **跨平台**：支持Windows和Linux
+- **C++20 Modules**: 使用最新的模块系统组织代码
+- **现代C++**: 智能指针、移动语义、RAII、concepts
+- **异步I/O**: 基于epoll/kqueue/IOCP的事件驱动架构
+- **中间件系统**: 灵活的请求处理管道
+- **跨平台**: 支持Linux、macOS、Windows (MSVC/MinGW64)
+- **结构化日志**: 集成spdlog高性能日志库
+- **测试驱动**: 使用Catch2测试框架
 
 ## 📚 文档
 
+- **[vcpkg包管理配置](doc/vcpkg_setup.md)** - 依赖安装和配置指南 ⭐
 - **[C++20 Modules指南](doc/modules_guide.md)** - Module系统使用说明 ⭐
 - [架构设计](doc/architecture.md) - 系统整体架构和设计原则
 - [模块设计](doc/modules.md) - 各模块详细设计和API
 - [背景知识](doc/background.md) - C++20特性和网络编程基础
-- [实现计划](doc/implementation_plan.md) - 分阶段实现指南
+- [实现指南](doc/implementation_guide.md) - 分阶段实现详细指导
+- [实现计划](doc/implementation_plan.md) - 分阶段实现清单
 
 ## 🚀 快速开始
 
@@ -27,7 +30,25 @@
   - GCC 11+ (推荐 13+)
   - Clang 16+ (推荐 17+)
   - MSVC 2022+
+  - MinGW-w64 GCC 11+
 - **CMake 3.28+** （必需，用于modules支持）
+- **vcpkg** （依赖管理工具）
+
+### 安装vcpkg
+
+```bash
+# Windows
+git clone https://github.com/microsoft/vcpkg.git C:\vcpkg
+C:\vcpkg\bootstrap-vcpkg.bat
+set VCPKG_ROOT=C:\vcpkg
+
+# Linux/macOS
+git clone https://github.com/microsoft/vcpkg.git ~/vcpkg
+~/vcpkg/bootstrap-vcpkg.sh
+export VCPKG_ROOT=~/vcpkg
+```
+
+详细配置请参考 [doc/vcpkg_setup.md](doc/vcpkg_setup.md)。
 
 ### 构建项目
 
@@ -38,14 +59,17 @@ cmake --version  # 必须 >= 3.28
 # 创建构建目录
 mkdir build && cd build
 
-# 配置项目
+# 配置项目（vcpkg自动安装spdlog和Catch2）
 cmake ..
 
 # 编译
 cmake --build .
 
-# 运行示例（实现后）
-./bin/simple_server
+# 运行测试
+ctest
+
+# MinGW64用户指定triplet
+cmake .. -DVCPKG_TARGET_TRIPLET=x64-mingw-static
 ```
 
 ## 📖 实现路径
@@ -55,24 +79,26 @@ cmake --build .
 ### 模块结构
 
 ```
-modules/              # 模块接口 (.cppm)
-├── core.cppm        # export module httpserver.core
-├── net.cppm         # export module httpserver.net
-├── http.cppm        # export module httpserver.http
-├── router.cppm      # export module httpserver.router
-├── middleware.cppm
-└── server.cppm
+modules/                # 模块接口 (.cppm)
+├── core/core.cppm     # export module httpserver.core
+├── logger/logger.cppm # export module httpserver.logger (spdlog封装)
+├── net/net.cppm       # export module httpserver.net
+├── http/http.cppm     # export module httpserver.http
+├── router/router.cppm
+├── middleware/middleware.cppm
+└── server/server.cppm
 
-src/                  # 模块实现 (.cpp)
-├── core/            # Buffer, Result实现
-├── net/             # Socket, TcpConnection实现
-├── http/            # 请求解析, 响应构建
+src/                    # 模块实现 (.cpp)
+├── core/              # Buffer, Result实现
+├── logger/            # Logger实现
+├── net/               # Socket, TcpConnection实现
+├── http/              # 请求解析, 响应构建
 └── ...
 ```
 
 ### 推荐实现顺序
 
-1. **Core模块** → 2. **Network模块** → 3. **HTTP模块** → 4. **Router模块** → 5. **Middleware模块** → 6. **Server模块**
+1. **Core模块** → 2. **Logger模块** → 3. **Network模块** → 4. **HTTP模块** → 5. **Router模块** → 6. **Middleware模块** → 7. **Server模块**
 
 详细实现计划和建议见 [implementation_plan.md](doc/implementation_plan.md)
 

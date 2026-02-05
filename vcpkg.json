@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "httpserver",
+  "version": "0.1.0",
+  "description": "A modern C++20 HTTP server framework for learning",
+  "homepage": "https://github.com/yourusername/cpp-http-server",
+  "dependencies": [
+    "spdlog",
+    "catch2"
+  ],
+  "builtin-baseline": "master"
+}
