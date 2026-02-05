@@ -46,11 +46,11 @@ ctest -R buffer              # Run specific tests
 
 ## Project Status
 
-**Current Phase**: C++20 modules + vcpkg dependencies configured, awaiting implementation
+**Current Phase**: C++20 modules + dependency management configured, awaiting implementation
 
 - ✅ Module interfaces (7 modules: core, logger, net, http, router, middleware, server)
-- ✅ vcpkg dependency management (spdlog, Catch2)
-- ✅ Documentation (architecture, modules guide, implementation guide, vcpkg setup)
+- ✅ Dependency management (vcpkg + MSYS2 support for spdlog, Catch2)
+- ✅ Documentation (architecture, modules guide, implementation guide, setup guides)
 - ✅ Test framework setup (Catch2)
 - ⏳ **All .cpp implementations to be written by developer**
 

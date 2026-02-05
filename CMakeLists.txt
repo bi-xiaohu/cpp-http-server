@@ -65,8 +65,17 @@ foreach(MODULE_FILE ${MODULE_INTERFACES})
 endforeach()
 
 if(EXISTING_MODULES OR IMPL_SOURCES)
-    # 查找依赖包
-    find_package(spdlog CONFIG REQUIRED)
+    # 查找依赖包（支持vcpkg和系统包管理器）
+    find_package(spdlog CONFIG)
+    if(NOT spdlog_FOUND)
+        # 尝试使用pkg-config（MSYS2等系统包管理器）
+        find_package(PkgConfig)
+        if(PkgConfig_FOUND)
+            pkg_check_modules(SPDLOG REQUIRED spdlog)
+        else()
+            message(FATAL_ERROR "spdlog not found. Please install via vcpkg or system package manager (e.g., MSYS2: pacman -S mingw-w64-x86_64-spdlog)")
+        endif()
+    endif()
     
     # 创建静态库
     add_library(httpserver_lib STATIC)
@@ -86,7 +95,14 @@ if(EXISTING_MODULES OR IMPL_SOURCES)
     endif()
     
     # 链接依赖
-    target_link_libraries(httpserver_lib PUBLIC spdlog::spdlog)
+    if(TARGET spdlog::spdlog)
+        # vcpkg方式
+        target_link_libraries(httpserver_lib PUBLIC spdlog::spdlog)
+    elseif(SPDLOG_FOUND)
+        # pkg-config方式（MSYS2等）
+        target_include_directories(httpserver_lib PUBLIC ${SPDLOG_INCLUDE_DIRS})
+        target_link_libraries(httpserver_lib PUBLIC ${SPDLOG_LIBRARIES})
+    endif()
     
     # Windows/MinGW需要链接ws2_32
     if(WIN32)

@@ -14,7 +14,8 @@
 
 ## 文档
 
-- [vcpkg包管理配置](doc/vcpkg_setup.md) - 依赖安装和配置指南
+- [MSYS2包管理配置](doc/msys2_setup.md) - MSYS2安装依赖指南（MinGW用户推荐）
+- [vcpkg包管理配置](doc/vcpkg_setup.md) - vcpkg依赖安装和配置
 - [C++20 Modules指南](doc/modules_guide.md) - Module系统使用说明
 - [架构设计](doc/architecture.md) - 系统整体架构和设计原则
 - [模块设计](doc/modules.md) - 各模块详细设计和API
@@ -32,9 +33,23 @@
   - MSVC 2022+
   - MinGW-w64 GCC 11+
 - **CMake 3.28+** （必需，用于modules支持）
-- **vcpkg** （依赖管理工具）
+- **包管理器**：vcpkg 或 MSYS2（二选一）
 
-### 安装vcpkg
+### 方式一：使用MSYS2（MinGW用户推荐）
+
+```bash
+# 安装MSYS2后，在MSYS2 MinGW 64-bit终端中执行
+pacman -S mingw-w64-x86_64-{gcc,cmake,ninja,pkg-config,spdlog,catch}
+
+# 构建项目
+mkdir build && cd build
+cmake -G Ninja ..
+cmake --build .
+```
+
+详细配置请参考 [doc/msys2_setup.md](doc/msys2_setup.md)。
+
+### 方式二：使用vcpkg（跨平台）
 
 ```bash
 # Windows
@@ -46,31 +61,14 @@ set VCPKG_ROOT=C:\vcpkg
 git clone https://github.com/microsoft/vcpkg.git ~/vcpkg
 ~/vcpkg/bootstrap-vcpkg.sh
 export VCPKG_ROOT=~/vcpkg
+
+# 构建项目
+mkdir build && cd build
+cmake ..  # vcpkg自动安装依赖
+cmake --build .
 ```
 
 详细配置请参考 [doc/vcpkg_setup.md](doc/vcpkg_setup.md)。
-
-### 构建项目
-
-```bash
-# 检查CMake版本
-cmake --version  # 必须 >= 3.28
-
-# 创建构建目录
-mkdir build && cd build
-
-# 配置项目（vcpkg自动安装spdlog和Catch2）
-cmake ..
-
-# 编译
-cmake --build .
-
-# 运行测试
-ctest
-
-# MinGW64用户指定triplet
-cmake .. -DVCPKG_TARGET_TRIPLET=x64-mingw-static
-```
 
 ## 实现路径
 
