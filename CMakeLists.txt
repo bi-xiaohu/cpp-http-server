@@ -23,16 +23,21 @@ elseif(MINGW)
     # MinGW64特定配置
     add_compile_options(-Wall -Wextra -pedantic)
     # MinGW的GCC版本如果支持modules（GCC 11+）
-    if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 11)
-        # GCC modules支持仍在实验阶段
-        # add_compile_options(-fmodules-ts)  # 可选启用
+    if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 15)
+        # GCC 15+对C++20模块有很好的支持
+        add_compile_options(-fmodules-ts)
     endif()
     # MinGW需要定义宏避免某些Windows API冲突
     add_definitions(-DWIN32_LEAN_AND_MEAN -D_WIN32_WINNT=0x0601)
 else()
     # GCC/Clang on Linux/Unix
     add_compile_options(-Wall -Wextra -pedantic)
-    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 15)
+            # GCC 15+ C++20模块支持
+            add_compile_options(-fmodules-ts)
+        endif()
+    elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
         add_compile_options(-fmodules-ts)
     endif()
 endif()

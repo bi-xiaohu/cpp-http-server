@@ -14,6 +14,7 @@
 
 ## 文档
 
+- [实现日志](doc/implementation_log.md) - 开发进度和学习记录
 - [MSYS2包管理配置](doc/msys2_setup.md) - MSYS2安装依赖指南（MinGW用户推荐）
 - [vcpkg包管理配置](doc/vcpkg_setup.md) - vcpkg依赖安装和配置
 - [C++20 Modules指南](doc/modules_guide.md) - Module系统使用说明
