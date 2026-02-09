@@ -6,6 +6,7 @@ export module httpserver.core;
 import <memory>;
 import <string>;
 import <cstring>;
+import <string_view>;
 
 export namespace httpserver::core {
 
@@ -19,7 +20,7 @@ public:
     ~Buffer() = default;
     
     void append(const char* data, size_t len);
-    void append(const std::string& str);
+    void append(std::string_view str);
     
     const char* data() const { return buffer_.get(); }
     size_t size() const { return size_; }
@@ -111,7 +112,7 @@ private:
 // 字符串工具函数
 // ============================================================================
 
-std::string trim(const std::string& str);
-std::string to_lower(const std::string& str);
+std::string trim(std::string_view str);
+std::string to_lower(std::string_view str);
 
 } // namespace httpserver::core
