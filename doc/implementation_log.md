@@ -1,6 +1,42 @@
 # 实现日志
 
-## 2026-02-06 第一天：Core 模块 - Buffer 类
+## 2026-02-09：Core 模块完成
+
+### 本次更新：字符串工具函数
+
+#### 实现内容 (`src/core/string_utils.cpp`)
+
+- ✅ `std::string trim(std::string_view str)` - 去除首尾空白字符
+- ✅ `std::string to_lower(std::string_view str)` - 转换为小写
+
+#### 技术要点
+
+**trim 实现**：
+- 使用 `std::find_if_not` 查找首个非空白字符
+- 使用反向迭代器 `.rbegin()/.rend()` 查找尾部
+- 边界检查：`start != str.end()` 处理全空白情况
+
+**to_lower 实现**：
+- 使用 `std::ranges::transform` (C++20)
+- Lambda 表达式转换每个字符
+- `unsigned char` 避免负数导致的未定义行为
+
+**接口设计**：
+- 使用 `string_view` 而非 `const string&`
+- 更灵活：支持 string、字面量、C字符串
+- 无拷贝开销，只传指针和长度
+
+#### Core 模块完成度
+
+- ✅ Buffer 类 - 动态缓冲区管理
+- ✅ Result<T> 模板 - 错误处理（已在 .cppm 实现）
+- ✅ 字符串工具函数 - trim 和 to_lower
+
+**Core 模块完成！**
+
+---
+
+## 2026-02-06：Core 模块 - Buffer 类
 
 ### 实现内容
 
